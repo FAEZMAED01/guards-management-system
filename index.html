@@ -213,7 +213,7 @@ $('#bf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRea
 S.guards=mg(S.guards,j.guards||[]);S.sites=mg(S.sites,(j.sites||[]).map((x,i)=>Object.assign({id:Date.now().toString(36)+i},x)));
 Object.keys(j.pay||{}).forEach(mo=>{S.pay[mo]=Object.assign(S.pay[mo]||{},j.pay[mo])});if(j.co&&!S.co)S.co=j.co;save();refresh();$('#bm').textContent='تم الاستيراد: '+(j.guards||[]).length+' حارس'}catch(x){$('#bm').textContent='الملف غير صالح'}};r.readAsText(f);e.target.value=''};
 LOCAL=JSON.parse(JSON.stringify(S));
-const CFG={url:'PASTE_SUPABASE_URL',key:'PASTE_SUPABASE_ANON_KEY'};
+const CFG={url:'https://irzvdbmffhoumrrzmcwc.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlyenZkYm1mZmhvdW1ycnptY3djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MzY5ODksImV4cCI6MjExMzIxMjk4OX0.btyvO0ONKH1l8RkuNMKYWloyk6w2qCpwuFY6G0L9dF4'};
 let sb=null,EM='';
 function mkDB(){const T=()=>sb.from('docs'),P=p=>{const i=p.indexOf('/');return[p.slice(0,i),p.slice(i+1)]},er=(r,w)=>{if(r.error){const m=(r.error.message||'')+(r.error.code||'');throw{code:/row-level|permission|42501/i.test(m)?'invalid_argument':'unavailable',message:r.error.message}}};
 return{doc:p=>{const[c,id]=P(p);return{
